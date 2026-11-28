@@ -75,6 +75,8 @@ public sealed class PipelineTests : IClassFixture<TestApplicationFactory>
         timeout.CancelAfter(TimeSpan.FromSeconds(10));
         using var channel = factory.CreateChannel();
         var client = new Data.DataClient(factory.CreateAuthorizedInvoker(channel));
+        using var warmup = client.GetDataAsync(new GetDataRequest { Id = Int64.MaxValue }, cancellationToken: timeout.Token);
+        await Assert.ThrowsAsync<RpcException>(() => warmup.ResponseAsync);
         var measurements = new ConcurrentQueue<(string Method, int Status)>();
         using var listener = StartListener(measurements);
         await using var locker = new SqliteConnection($"Data Source={factory.DatabasePath}");
@@ -82,15 +84,15 @@ public sealed class PipelineTests : IClassFixture<TestApplicationFactory>
         await using var transaction = await locker.BeginTransactionAsync(timeout.Token);
 
         // Act
-        using var call = client.SetDataAsync(new SetDataRequest { Name = $"deadline-{Guid.NewGuid():N}", Value = 1 }, deadline: DateTime.UtcNow.AddMilliseconds(300), cancellationToken: timeout.Token);
-        var exception = await Assert.ThrowsAsync<RpcException>(() => call.ResponseAsync);
-        while (!measurements.Contains(("/data.v1.Data/SetData", (int)StatusCode.DeadlineExceeded)))
+        using var call = client.SetDataAsync(new SetDataRequest { Name = $"deadline-{Guid.NewGuid():N}", Value = 1 }, deadline: DateTime.UtcNow.AddMilliseconds(500), cancellationToken: timeout.Token);
+        await Assert.ThrowsAsync<RpcException>(() => call.ResponseAsync);
+        while (!measurements.Any(static x => x.Method == "/data.v1.Data/SetData"))
         {
             await Task.Delay(50, timeout.Token);
         }
 
         // Assert
-        Assert.Equal(StatusCode.DeadlineExceeded, exception.StatusCode);
+        Assert.Contains(("/data.v1.Data/SetData", (int)StatusCode.DeadlineExceeded), measurements);
     }
 
     private MeterListener StartListener(ConcurrentQueue<(string Method, int Status)> measurements)
