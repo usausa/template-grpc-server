@@ -17,13 +17,13 @@ public sealed partial class DataAccessor
     [Query]
     public partial ValueTask<List<DataEntity>> QueryByIdsAsync(IEnumerable<long> ids, CancellationToken cancellationToken);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<DataEntity?> QueryAsync(long id, CancellationToken cancellationToken);
 
     [ExecuteScalar]
     public partial ValueTask<long> InsertAsync(string name, int value, DataStatus status, string labels, DateTime createdAt, CancellationToken cancellationToken);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<DataEntity?> UpdateAsync(long id, string? name, int? value, DataStatus? status, string? labels, int? version, CancellationToken cancellationToken);
 
     [Execute]

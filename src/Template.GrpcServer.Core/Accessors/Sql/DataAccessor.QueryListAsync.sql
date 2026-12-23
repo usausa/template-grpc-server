@@ -4,16 +4,16 @@ FROM
     Data
 WHERE
     1 = 1
-/*% if (name != null) { */
+/*% if (IsNotNull(name)) { */
     AND Name LIKE /*@ name */'' ESCAPE '\'
 /*% } */
-/*% if (status != null) { */
+/*% if (IsNotNull(status)) { */
     AND Status = /*@ status */1
 /*% } */
-/*% if (createdFrom != null) { */
+/*% if (IsNotNull(createdFrom)) { */
     AND CreatedAt >= /*@ createdFrom */'2000-01-01'
 /*% } */
-/*% if (createdTo != null) { */
+/*% if (IsNotNull(createdTo)) { */
     AND CreatedAt < /*@ createdTo */'2000-01-01'
 /*% } */
 ORDER BY

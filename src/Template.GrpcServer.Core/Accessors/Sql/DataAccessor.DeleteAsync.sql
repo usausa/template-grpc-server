@@ -2,6 +2,6 @@ DELETE FROM
     Data
 WHERE
     Id = /*@ id */0
-/*% if (version != null) { */
+/*% if (IsNotNull(version)) { */
     AND Version = /*@ version */1
 /*% } */
