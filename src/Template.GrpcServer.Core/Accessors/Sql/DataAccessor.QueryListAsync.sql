@@ -18,7 +18,9 @@ WHERE
 /*% } */
 ORDER BY
 /*% if (desc) { */
-    /*# sort */Id DESC, Id DESC
+    /*# sort */Id DESC,
+    Id DESC
 /*% } else { */
-    /*# sort */Id, Id
+    /*# sort */Id,
+    Id
 /*% } */
