@@ -4,7 +4,6 @@ using Smart.CommandLine.Hosting;
 
 using Template.GrpcServer.TestClient.Settings;
 
-// Unary(検証エラーと重複はgoogle.rpc.Statusの詳細付きで返る)
 [Command("set", "Set data")]
 public sealed class SetCommand : ICommandHandler
 {

@@ -24,7 +24,6 @@ public sealed class ExceptionFilter : ICommandFilter
         }
         catch (RpcException ex)
         {
-            // google.rpc.Statusのdetails(フィールド違反 / 理由)とtrailerのtrace-idを表示する
             Console.WriteLine($"NG: {ex.StatusCode} {ex.Status.Detail}");
             var status = ex.GetRpcStatus();
             if (status is not null)

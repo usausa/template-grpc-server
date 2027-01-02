@@ -111,7 +111,7 @@ public sealed class ExceptionInterceptor : Interceptor
 
     private RpcException HandleException(ServerCallContext context, Exception ex)
     {
-        // クライアントの切断(ストリーミング中の中断など)は失敗にしない
+        // Disconnected
         if (context.CancellationToken.IsCancellationRequested)
         {
             if (context.Deadline <= timeProvider.GetUtcNow().UtcDateTime)
@@ -135,7 +135,6 @@ public sealed class ExceptionInterceptor : Interceptor
         return new RpcException(new Status(StatusCode.Internal, "An unexpected error occurred."));
     }
 
-    // Web系のProblemDetailsのtraceIdに相当。エラー応答のtrailerに載せる
     private static void AddTraceId(ServerCallContext context)
     {
         var traceId = Activity.Current?.TraceId.ToString();

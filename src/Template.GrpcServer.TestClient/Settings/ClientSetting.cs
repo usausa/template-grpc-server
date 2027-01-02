@@ -21,7 +21,6 @@ public sealed class ClientSetting
     [Range(1024, 1_048_576)]
     public int ChunkSize { get; set; }
 
-    // 動作確認用にサーバーと同じ鍵でトークンを自前発行する(実運用のクライアントは認証サーバーから取得する)
     public sealed class AuthSetting
     {
         [Required]
@@ -40,7 +39,6 @@ public sealed class ClientSetting
 
     public sealed class RetrySetting
     {
-        // grpc-dotnetは2未満を拒否し、既定では5を上限に丸める(GrpcChannelOptions.MaxRetryAttempts)
         [Range(2, 5)]
         public int MaxAttempts { get; set; }
 

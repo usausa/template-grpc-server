@@ -5,7 +5,6 @@ using Google.Rpc;
 
 using Grpc.Core;
 
-// google.rpc.Statusのdetailsにエラーの構造を積む。Web系のProblemDetailsに相当し、独自のエラー型は定義しない
 public static class RpcErrors
 {
     public static RpcException InvalidArgument(string message, IEnumerable<(string Field, string Description)> violations) =>

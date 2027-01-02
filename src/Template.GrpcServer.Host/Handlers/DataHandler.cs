@@ -201,7 +201,6 @@ public sealed class DataHandler : Data.DataBase
     // Client streaming
     //--------------------------------------------------------------------------------
 
-    // 1 件の失敗でストリーム全体を止めず、失敗した項目を位置と理由付きで返す
     public override async Task<UploadDataReply> UploadData(IAsyncStreamReader<SetDataRequest> requestStream, ServerCallContext context)
     {
         var reply = new UploadDataReply();
@@ -252,7 +251,6 @@ public sealed class DataHandler : Data.DataBase
             throw new RpcException(new Status(StatusCode.ResourceExhausted, "Too many subscribers."));
         }
 
-        // 受信と配信を分け、応答ストリームへ書くのは配信側だけにする。どちらかが終われば他方も止める
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(context.CancellationToken);
         try
         {
@@ -285,7 +283,6 @@ public sealed class DataHandler : Data.DataBase
         }
         finally
         {
-            // クライアントが送信を終えたら配信も終える
             subscriber.Complete();
         }
     }
@@ -301,7 +298,6 @@ public sealed class DataHandler : Data.DataBase
         }
         finally
         {
-            // 書込に失敗したら受信も止める
             await cts.CancelAsync();
         }
     }

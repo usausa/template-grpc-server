@@ -30,7 +30,6 @@ public sealed class StorageHandler : Storage.StorageBase
     // Client streaming
     //--------------------------------------------------------------------------------
 
-    // 最初の1通がメタデータ、以降がチャンク。受信しながらPipe経由でストレージへ書く
     public override async Task<UploadReply> Upload(IAsyncStreamReader<UploadRequest> requestStream, ServerCallContext context)
     {
         if (!await requestStream.MoveNext(context.CancellationToken) || (requestStream.Current.PayloadCase != UploadRequest.PayloadOneofCase.Metadata))
@@ -55,7 +54,6 @@ public sealed class StorageHandler : Storage.StorageBase
                 var result = await pipe.Writer.WriteAsync(chunk, context.CancellationToken);
                 if (result.IsCompleted)
                 {
-                    // 書込側が失敗して読取を終えている。残りは受け取らず、失敗は下のawaitで伝える
                     break;
                 }
 
@@ -74,7 +72,6 @@ public sealed class StorageHandler : Storage.StorageBase
 
         await writing;
 
-        // grpc-encodingは要求メタデータから除外されるので、HttpContextから読む
         if (log.IsEnabled(LogLevel.Information))
         {
             log.InfoFileUploaded(metadata.Name, size, context.GetHttpContext().Request.Headers["grpc-encoding"]);
@@ -93,7 +90,6 @@ public sealed class StorageHandler : Storage.StorageBase
 #pragma warning disable CA1031
         catch (Exception ex)
         {
-            // 受信側のWriteAsyncをIsCompletedで抜けさせる(抜けさせないと背圧で止まる)
             await pipe.Reader.CompleteAsync(ex);
             throw;
         }
@@ -104,7 +100,6 @@ public sealed class StorageHandler : Storage.StorageBase
     // Server streaming
     //--------------------------------------------------------------------------------
 
-    // 最初の1通に総サイズを載せ、進捗はクライアントが受信量から算出する
     public override async Task Download(DownloadRequest request, IServerStreamWriter<DownloadReply> responseStream, ServerCallContext context)
     {
         if (!await storage.FileExistsAsync(request.Name, context.CancellationToken))

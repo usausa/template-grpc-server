@@ -4,7 +4,6 @@ using Grpc.Core;
 
 using Smart.CommandLine.Hosting;
 
-// Bidirectional streaming(エコー)。標準入力の各行を送り、応答を表示する
 [Command("chat", "Chat (echo) with stdin lines")]
 public sealed class ChatCommand : ICommandHandler
 {

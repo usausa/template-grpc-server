@@ -6,7 +6,6 @@ using Smart.CommandLine.Hosting;
 
 using Template.GrpcServer.TestClient.Settings;
 
-// Unary
 [Command("update", "Update data")]
 public sealed class UpdateCommand : ICommandHandler
 {

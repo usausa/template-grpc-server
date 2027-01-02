@@ -20,7 +20,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- protoはサーバー側の定義を共有する -->
     <Protobuf Include="..\Template.GrpcServer.Host\Handlers\Protos\data.proto" GrpcServices="Client" Link="Protos\data.proto" />
     <Protobuf Include="..\Template.GrpcServer.Host\Handlers\Protos\storage.proto" GrpcServices="Client" Link="Protos\storage.proto" />
   </ItemGroup>

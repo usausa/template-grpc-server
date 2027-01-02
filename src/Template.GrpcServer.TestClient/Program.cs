@@ -40,7 +40,7 @@ builder.Services
     .ConfigurePrimaryHttpMessageHandler(() => CreateHandler(setting.Connection))
     .ConfigureChannel(options =>
     {
-        // Unavailable(接続不可・再起動中)だけを指数バックオフで再試行する。ストリーミングも最初の応答までは対象
+        // Retry
         options.ServiceConfig = new ServiceConfig
         {
             MethodConfigs =

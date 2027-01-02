@@ -8,7 +8,6 @@ using Smart.CommandLine.Hosting;
 
 using Template.GrpcServer.TestClient.Settings;
 
-// Client streaming(メタデータ → チャンク)。--compressで要求ストリームをgzip圧縮する
 [Command("upload-file", "Upload file")]
 public sealed class UploadFileCommand : ICommandHandler
 {
@@ -55,7 +54,7 @@ public sealed class UploadFileCommand : ICommandHandler
         }
         catch (RpcException)
         {
-            // サーバーが先に終了した(不正なパス等)。実際の状態は応答側で受け取る
+            // Ignore
         }
 
         var reply = await call;

@@ -2,7 +2,6 @@ namespace Template.GrpcServer.Host.Subscriptions;
 
 using System.Collections.Concurrent;
 
-// Notifyの購読者を保持し、サーバー主体で全員へ配信する。購読者ごとのキューに積み、応答ストリームへの書込は各接続のハンドラーだけが行う
 public sealed class BroadcastSubscription
 {
     private readonly BroadcastSubscriptionOption option;
@@ -37,7 +36,6 @@ public sealed class BroadcastSubscription
         subscriber.Complete();
     }
 
-    // 遅い購読者の分は古いものから捨てるので、配信側は待たない
     public void Broadcast(ServerMessage message)
     {
         foreach (var subscriber in subscribers.Values)

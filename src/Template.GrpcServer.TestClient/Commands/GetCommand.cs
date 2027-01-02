@@ -4,7 +4,6 @@ using Smart.CommandLine.Hosting;
 
 using Template.GrpcServer.TestClient.Settings;
 
-// Unary
 [Command("get", "Get data")]
 public sealed class GetCommand : ICommandHandler
 {

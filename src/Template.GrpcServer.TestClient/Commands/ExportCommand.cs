@@ -4,7 +4,6 @@ using Grpc.Core;
 
 using Smart.CommandLine.Hosting;
 
-// Server streaming
 [Command("export", "Export data")]
 public sealed class ExportCommand : ICommandHandler
 {

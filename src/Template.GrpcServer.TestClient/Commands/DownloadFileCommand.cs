@@ -4,7 +4,6 @@ using Grpc.Core;
 
 using Smart.CommandLine.Hosting;
 
-// Server streaming(メタデータ → チャンク)。進捗はメタデータの総サイズと受信量から算出する
 [Command("download-file", "Download file")]
 public sealed class DownloadFileCommand : ICommandHandler
 {

@@ -4,7 +4,6 @@ using Smart.CommandLine.Hosting;
 
 using Template.GrpcServer.TestClient.Settings;
 
-// Unary
 [Command("batch-get", "Get data by ids")]
 public sealed class BatchGetCommand : ICommandHandler
 {

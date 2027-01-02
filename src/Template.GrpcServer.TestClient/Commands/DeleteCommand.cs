@@ -4,7 +4,6 @@ using Smart.CommandLine.Hosting;
 
 using Template.GrpcServer.TestClient.Settings;
 
-// Unary
 [Command("delete", "Delete data")]
 public sealed class DeleteCommand : ICommandHandler
 {

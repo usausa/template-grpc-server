@@ -2,7 +2,6 @@ namespace Template.GrpcServer.TestClient.Commands;
 
 using Smart.CommandLine.Hosting;
 
-// Client streaming。標準入力の各行("name value")を送る
 [Command("upload", "Upload data from stdin (name value per line)")]
 public sealed class UploadCommand : ICommandHandler
 {

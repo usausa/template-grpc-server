@@ -3,7 +3,6 @@ namespace Template.GrpcServer.TestClient.Infrastructure.Interceptors;
 using Grpc.Core;
 using Grpc.Core.Interceptors;
 
-// 呼出の開始と、Unaryの結果(状態・所要時間)を記録する。ストリーミングは終わりが呼出側で決まるため開始だけ
 public sealed class LoggingInterceptor : Interceptor
 {
     private readonly ILogger<LoggingInterceptor> log;

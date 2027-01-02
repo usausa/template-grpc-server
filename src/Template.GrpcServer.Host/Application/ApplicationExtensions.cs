@@ -99,13 +99,12 @@ public static class ApplicationExtensions
         // gRPC
         builder.Services.AddGrpc(options =>
         {
-            // Loggingを外側にし、Exceptionが変換した後の状態を記録する
             options.Interceptors.Add<LoggingInterceptor>();
             options.Interceptors.Add<RequestMetricsInterceptor>();
             options.Interceptors.Add<ExceptionInterceptor>();
             options.Interceptors.Add<ServiceContextInterceptor>();
 
-            // 応答の圧縮。クライアントがgzipを受け付けるときだけ効く。圧縮済みのバイナリを流すメソッドはcontext.WriteOptionsのWriteFlags.NoCompressで個別に外す
+            // Compression
             if (setting.Compression.Enable)
             {
                 options.ResponseCompressionAlgorithm = "gzip";

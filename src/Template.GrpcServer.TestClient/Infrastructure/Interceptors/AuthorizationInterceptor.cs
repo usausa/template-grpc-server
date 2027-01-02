@@ -5,7 +5,6 @@ using Grpc.Core.Interceptors;
 
 using Template.GrpcServer.TestClient.Infrastructure.Tokens;
 
-// 全呼出にBearerトークンを付ける
 public sealed class AuthorizationInterceptor : Interceptor
 {
     private readonly TokenProvider tokenProvider;

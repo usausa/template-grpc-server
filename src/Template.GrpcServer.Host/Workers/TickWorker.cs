@@ -4,7 +4,6 @@ using Google.Protobuf.WellKnownTypes;
 
 using Template.GrpcServer.Host.Subscriptions;
 
-// サーバー主体の定期配信(ゲームループ相当)。Tick:Enableのときだけ登録される
 public sealed class TickWorker : BackgroundService
 {
     private readonly TimeProvider timeProvider;

@@ -4,7 +4,6 @@ using Grpc.Core;
 
 using Smart.CommandLine.Hosting;
 
-// Bidirectional streaming(サーバー主体)。参加して配信を表示し、標準入力の各行を全員へ配信する
 [Command("notify", "Subscribe server notifications and broadcast stdin lines")]
 public sealed class NotifyCommand : ICommandHandler
 {
