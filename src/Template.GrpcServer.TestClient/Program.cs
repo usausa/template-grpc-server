@@ -82,7 +82,7 @@ builder.ConfigureCommands(commands =>
     commands.AddCommands();
 });
 
-var host = builder.Build();
+await using var host = builder.Build();
 #if DEBUG
 if (host.Services is GeneratedServiceProvider generatedProvider)
 {

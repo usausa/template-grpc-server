@@ -4,7 +4,7 @@ namespace Template.GrpcServer.Accessors;
 public sealed partial class DataAccessor
 {
     // 一覧はListに溜めず、readerから1件ずつ流す(Server streamingがそのまま送る)
-    // ReSharper disable once CSharpWarnings::CS8424 (SDA0305がEnumeratorCancellation注釈を要求するため。実装はジェネレータ側で処理される)
+    // ReSharper disable once CSharpWarnings::CS8424 (SDA0310がEnumeratorCancellation注釈を要求するため。実装はジェネレータ側で処理される)
     [Query]
     public partial IAsyncEnumerable<DataEntity> QueryListAsync(string? name, DataStatus? status, DateTime? createdFrom, DateTime? createdTo, DataSort sort, bool desc, [EnumeratorCancellation] CancellationToken cancellationToken);
 
